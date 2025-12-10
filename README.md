@@ -263,17 +263,35 @@ JavaScriptpage.on('dialog', async dialog => {
 
 ### Cookies
 ```js
+// Get all cookies for the current context
 await context.cookies();
-await context.addCookies([/* cookie objects */]);
+// Add cookies to the current context
+await context.addCookies([
+   name: 'session-id', 
+   value: 'abc123', 
+   domain: 'example.com', 
+   path: '/', 
+   expires: 24 * 60 * 60, // 1 day from now
+   httpOnly: true, 
+   secure: true, 
+   sameSite: 'Lax']);
+// Clear all cookies in the current context
 await context.clearCookies();
+// Clear a cookie with a specific name
 await context.clearCookies({ name: 'session' });
+// Clear cookies for a specific domain
+await context.clearCookies({ domain: 'example.com' });
 ```
 ### Viewport & Screenshots
 ```js
+// Viewport / Window Size
 page.viewportSize();
+// Set the viewport size
 await page.setViewportSize({ width: 1280, height: 720 });
 
+// Take a screenshot of a specific element
 await page.screenshot({ path: 'screenshot.png' });
+// Take a screenshot of the entire page
 await page.screenshot({ path: 'full.png', fullPage: true });
 await page.locator('#el').screenshot({ path: 'el.png' });
 ```
