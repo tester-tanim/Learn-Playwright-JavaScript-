@@ -30,7 +30,7 @@ const browser = await webkit.launch();
 await browser.close();
 ```
 ### Context Management
-```
+```js
 // Create a new browser context
 const context = await browser.newContext();
 
@@ -38,7 +38,7 @@ const context = await browser.newContext();
 await context.close();
 ```
 ### Page / Tab Management
-```
+```js
 //Open a new page / tab
 const page = await context.newPage();
 
@@ -60,7 +60,7 @@ await page.close();
 page.isClosed();
 ```
 ### Page Information
-```
+```js
 //Get the current page URL
 const url = page.url();
 
@@ -68,7 +68,7 @@ const url = page.url();
 const title = await page.title();
 ```
 ### Page Assertions
-```
+```js
 Requires import { expect } from '@playwright/test';
 
 //Assert the url of a page equals a specific value
@@ -84,7 +84,7 @@ await expect(page).toHaveTitle('Dashboard');
 ```
 
 ### Navigation
-```
+```js
 //Navigate to a URL
 await page.goto('https://example.com');
 //Reload the current page 
@@ -96,7 +96,7 @@ await page.goForward();
 ```
 
 ### Element Selection
-```
+```js
 //Select an element using a CSS selector
 page.locator('#element');
 //Select an element containing specific text
@@ -116,7 +116,7 @@ page.getByTestId('submit-button');
 ```
 
 ### Waiting for Element States
-```
+```js
 await page.locator('#menu').waitFor({ state: 'attached' });
 await page.locator('#menu').waitFor({ state: 'visible' });
 await page.locator('#menu').waitFor({ state: 'visible', timeout: 1800000 }); // 30 min
@@ -124,7 +124,7 @@ await page.locator('#menu').waitFor({ state: 'hidden' });
 await page.locator('#menu').waitFor({ state: 'detached' });
 ```
 ### Element State
-```
+```js
 await page.locator('#el').textContent();
 await page.locator('#el').innerText();
 await page.locator('#el').innerHTML();
@@ -141,7 +141,7 @@ await page.locator('#checkbox').isChecked();
 await page.locator('#input').isEditable();
 ```
 ### Element Assertions
-```
+```js
 await expect(page.locator('#el')).toBeAttached();
 await expect(page.locator('#el')).toBeVisible();
 await expect(page.locator('#el')).toBeHidden();
@@ -162,7 +162,7 @@ await expect(page.locator('#el')).toBeFocused();
 ```
 
 ### Click / Hover / Drag and Drop
-```
+```js
 await page.locator('#btn').click();
 await page.locator('#btn').click({ button: 'right' });
 await page.locator('#btn').dblclick();
@@ -179,7 +179,7 @@ await page.locator('#source').dragTo(page.locator('#target'), {
 ```
 
 ### Mouse
-```
+```js
 await page.mouse.move(100, 200);
 await page.mouse.click(100, 200);
 await page.mouse.click(100, 200, { button: 'right' });
@@ -192,7 +192,7 @@ await page.mouse.wheel(0, 100);
 ```
 
 ### Form Interactions
-```
+```js
 await page.locator('#input').fill('Hello World');
 await page.locator('#input').press('Enter');
 await page.locator('#input').press('Control+A');
@@ -207,7 +207,7 @@ await page.locator('select').selectOption(['Red', 'Green']);
 ```
 
 ### Keyboard
-```
+```js
 await page.keyboard.press('Enter');
 await page.keyboard.press('Control+A');
 await page.keyboard.type('Hello World');
@@ -217,14 +217,14 @@ await page.keyboard.up('Shift');
 ```
 
 ### Focus & Scroll
-```
+```js
 await page.locator('#input').focus();
 await page.locator('#input').blur();
 await page.locator('#el').scrollIntoViewIfNeeded();
 await page.locator('#el').selectText();
 ```
 ### File Upload & Download
-```
+```js
 // Upload
 await page.locator('input[type=file]').setInputFiles('path/to/file.png');
 await page.locator('input[type=file]').setInputFiles(['file1.png', 'file2.png']);
@@ -248,7 +248,7 @@ await download.saveAs('report.pdf');
 ```
 
 ### Evaluate JavaScript
-```
+```js
 await page.evaluate('1 + 2');
 await page.evaluate(() => alert('hi'));
 await page.evaluate(([a, b]) => a + b, [5, 10]);
@@ -262,14 +262,14 @@ JavaScriptpage.on('dialog', async dialog => {
 ```
 
 ### Cookies
-```
+```js
 await context.cookies();
 await context.addCookies([/* cookie objects */]);
 await context.clearCookies();
 await context.clearCookies({ name: 'session' });
 ```
 ### Viewport & Screenshots
-```
+```js
 page.viewportSize();
 await page.setViewportSize({ width: 1280, height: 720 });
 
